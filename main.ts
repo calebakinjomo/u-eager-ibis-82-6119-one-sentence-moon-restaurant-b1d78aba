@@ -158,7 +158,9 @@ function scoreCandidate(text: string): Scored {
   const len = text.length;
   if (len >= 180 && len <= 230) build += 4;
   else if (len >= 150 && len < 180) build += 2;
-  else if (len > 230 && len <= 240) build += 1;
+  // Over the ideal band but inside the cap: penalise, so an over-long
+  // sentence can never beat an in-band one on build points alone.
+  else if (len > 230 && len <= 240) build -= 2;
   else build -= 6;
 
   // Criterion order is the judge's: detail first, then voice, freshness, build.
